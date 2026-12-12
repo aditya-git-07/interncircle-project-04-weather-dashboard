@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fc">
+  <title>WeatherNow — Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">☀</span>
+        <span>Weather<span class="brand-accent">Now</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+                aria-label="Switch to dark mode" title="Toggle dark mode">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">YOUR PERSONAL WEATHER STATION</p>
+      <h1>Weather Dashboard</h1>
+      <p class="welcome-text">Explore the weather, wherever you are.</p>
+    </section>
+
+    <section class="search-area">
+      <form id="form" class="search-form">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="visually-hidden" for="city">Search city</label>
+        <input id="city" type="text" placeholder="Search city, e.g. Patna..."
+               autocomplete="off" maxlength="100" required>
+        <button id="search-btn" type="submit">Search <span>→</span></button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">
+        Search for a city to see its weather.
+      </p>
+    </section>
+
+    <section id="weather-content" class="hidden">
+
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <p class="hero-kicker">CURRENT WEATHER</p>
+            <h2 id="city-name">Patna, India</h2>
+            <p id="local-date" class="hero-date"></p>
+          </div>
+          <div id="hero-icon" class="hero-weather-icon" aria-hidden="true">☀️</div>
+        </div>
+
+        <div class="hero-main">
+          <div>
+            <div class="temperature-line">
+              <span id="temperature" class="temperature">--</span>
+              <span class="degree">°C</span>
+            </div>
+            <p id="condition" class="condition">Loading...</p>
+            <p id="feels-like" class="feels-like">Feels like --°</p>
+          </div>
+          <div class="hero-side">
+            <div><span>↑</span> High <strong id="today-high">--°</strong></div>
+            <div><span>↓</span> Low <strong id="today-low">--°</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <span>🌍 Local time: <strong id="local-time">--</strong></span>
+          <span>☁ Cloud cover: <strong id="cloud-cover">--%</strong></span>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">AT A GLANCE</p>
+            <h2>Today's highlights</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-heading"><span>💧</span> Humidity</div>
+            <p id="humidity" class="stat-value">--%</p>
+            <p class="stat-note">Relative humidity</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-heading"><span>💨</span> Wind speed</div>
+            <p id="wind" class="stat-value">--</p>
+            <p class="stat-note">At 10 metres</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-heading"><span>🌡️</span> Feels like</div>
+            <p id="apparent" class="stat-value">--°C</p>
+            <p class="stat-note">Apparent temperature</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-heading"><span>☀️</span> UV index</div>
+            <p id="uv" class="stat-value">--</p>
+            <p id="uv-note" class="stat-note">Daily maximum</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-heading"><span>🌧️</span> Rain chance</div>
+            <p id="rain" class="stat-value">--%</p>
+            <p class="stat-note">Maximum today</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-heading"><span>👁️</span> Visibility</div>
+            <p id="visibility" class="stat-value">--</p>
+            <p class="stat-note">Current visibility</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">DAYLIGHT</p>
+            <h2>Sunrise & sunset</h2>
+          </div>
+        </div>
+
+        <div class="sun-card">
+          <div class="sun-item">
+            <span class="sun-icon">🌅</span>
+            <div><p>Sunrise</p><strong id="sunrise">--:--</strong></div>
+          </div>
+          <div class="sun-track"><span class="sun-track-icon">☀</span></div>
+          <div class="sun-item sunset">
+            <span class="sun-icon">🌇</span>
+            <div><p>Sunset</p><strong id="sunset">--:--</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">AIR QUALITY</p>
+            <h2>Pollution levels</h2>
+          </div>
+          <span id="aqi-badge" class="aqi-badge">Loading AQI</span>
+        </div>
+
+        <div class="air-grid">
+          <article class="stat-card air-main">
+            <div class="stat-heading"><span>🌫️</span> US Air Quality Index</div>
+            <p id="aqi" class="stat-value">--</p>
+            <p id="aqi-description" class="stat-note">Air quality reading</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">PM2.5</div>
+            <p id="pm25" class="stat-value">--</p>
+            <p class="stat-note">µg/m³ · Fine particles</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">PM10</div>
+            <p id="pm10" class="stat-value">--</p>
+            <p class="stat-note">µg/m³ · Coarse particles</p>
+          </article>
+        </div>
+        <p id="air-note" class="data-note">
+          Air-quality data is modelled and may be unavailable for some locations.
+        </p>
+      </section>
+
+      <section class="section-block">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">COMING UP</p>
+            <h2>5-day forecast</h2>
+          </div>
+        </div>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+
+    </section>
+
+    <footer class="footer">
+      <p>Weather data by <a href="https://open-meteo.com/"
+         target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+      <p>Made with ☀️ and JavaScript</p>
+    </footer>
+
+  </main>
+</body>
+</html>
